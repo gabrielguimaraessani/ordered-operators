@@ -49,5 +49,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "Mathematical preprint, version 1.0.0. English version. License CC-BY-4.0. ORCID 0000-0001-6289-2233. The archive contains the primary ten-page manuscript and a supplementary collection of proofs, code and data. The earlier five-page overview in the supplement is retained for context; main.pdf is the primary manuscript. This preprint has not undergone independent peer review."
+  "notes": "Mathematical preprint, version 1.0.0. English version. License CC-BY-4.0. ORCID 0000-0001-6289-2233. The archive contains the primary ten-page manuscript and a supplementary collection of proofs, code and data. The earlier five-page overview in the supplement is retained for context; main.pdf is the primary manuscript. This preprint has not undergone independent peer review. Zenodo record: https://zenodo.org/records/25763116. Version DOI (v1.0.0): 10.5281/zenodo.25763116. Concept DOI (all versions): 10.5281/zenodo.25763115."
 }

@@ -4,6 +4,12 @@ Gabriel Magalhães Nunes Guimarães ([ORCID 0000-0001-6289-2233](https://orcid.o
 
 Mathematics preprint, version **1.0.0**, 29 December 2026. Licensed under [Creative Commons Attribution 4.0 International (CC-BY-4.0)](LICENSE).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25763116.svg)](https://doi.org/10.5281/zenodo.25763116)
+
+- **Version DOI (v1.0.0):** [10.5281/zenodo.25763116](https://doi.org/10.5281/zenodo.25763116)
+- **Concept DOI (all versions):** [10.5281/zenodo.25763115](https://doi.org/10.5281/zenodo.25763115)
+- **Zenodo record:** [https://zenodo.org/records/25763116](https://zenodo.org/records/25763116)
+
 ## Abstract
 
 An ordered product of m first-order operators p_i(x)D − λ_i has 4m parameters when the fields p_i are positive monic quadratics, the shifts are real and the initial states are unknown. For every choice of 4m distinct real nodes, the sample map is locally invertible almost everywhere. Yet for m ≥ 2 an open set of data admits at least m! different interpolating functions, each with a unique shortest representation. One further generic observation identifies almost every target even when the first 4m nodes are prescribed. The proof perturbs a common response with coincident fields and proves regularity at every permutation of its shifts. Two computer-assisted examples exhibit ambiguity at eight and twelve nodes.
