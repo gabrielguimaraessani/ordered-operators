@@ -1,0 +1,53 @@
+{
+  "title": "Sharp Sampling Thresholds for Ordered Differential Operators",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Guimarães, Gabriel Magalhães Nunes",
+      "orcid": "0000-0001-6289-2233"
+    }
+  ],
+  "description": "<p>An ordered product of m first-order operators p_i(x)D − λ_i has 4m parameters when the fields p_i are positive monic quadratics, the shifts are real and the initial states are unknown. For every choice of 4m distinct real nodes, the sample map is locally invertible almost everywhere. Yet for m ≥ 2 an open set of data admits at least m! different interpolating functions, each with a unique shortest representation. One further generic observation identifies almost every target even when the first 4m nodes are prescribed. The proof perturbs a common response with coincident fields and proves regularity at every permutation of its shifts. Two computer-assisted examples exhibit ambiguity at eight and twelve nodes.</p><p>The archive includes the English manuscript, editable LaTeX source, supplementary proofs, interval certificates, code, figures and data. This preprint has not undergone independent peer review.</p>",
+  "keywords": [
+    "ordered differential operators",
+    "identifiability",
+    "exact sampling",
+    "analytic families",
+    "inverse problems",
+    "validated numerics"
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25688384",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00332-002-0506-0",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1134/S0361768824700609",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1088/0266-5611/25/10/105001",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/gabrielguimaraessani/ordered-operators/tree/v1.0.0",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Mathematical preprint, version 1.0.0. English version. License CC-BY-4.0. ORCID 0000-0001-6289-2233. The archive contains the primary ten-page manuscript and a supplementary collection of proofs, code and data. The earlier five-page overview in the supplement is retained for context; main.pdf is the primary manuscript. This preprint has not undergone independent peer review."
+}

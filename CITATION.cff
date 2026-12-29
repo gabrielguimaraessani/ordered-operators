@@ -1,0 +1,44 @@
+cff-version: "1.2.0"
+message: "Please cite this preprint when using the paper, code or data."
+type: "generic"
+title: "Sharp Sampling Thresholds for Ordered Differential Operators"
+version: "1.0.0"
+date-released: 2026-12-29
+authors:
+  - family-names: "Guimarães"
+    given-names: "Gabriel Magalhães Nunes"
+    orcid: "https://orcid.org/0000-0001-6289-2233"
+license: CC-BY-4.0
+repository-code: "https://github.com/gabrielguimaraessani/ordered-operators"
+url: "https://github.com/gabrielguimaraessani/ordered-operators"
+keywords:
+  - "ordered differential operators"
+  - "identifiability"
+  - "exact sampling"
+  - "analytic families"
+  - "inverse problems"
+  - "validated numerics"
+abstract: "An ordered product of m first-order operators p_i(x)D − λ_i has 4m parameters when the fields p_i are positive monic quadratics, the shifts are real and the initial states are unknown. For every choice of 4m distinct real nodes, the sample map is locally invertible almost everywhere. Yet for m ≥ 2 an open set of data admits at least m! different interpolating functions, each with a unique shortest representation. One further generic observation identifies almost every target even when the first 4m nodes are prescribed. The proof perturbs a common response with coincident fields and proves regularity at every permutation of its shifts. Two computer-assisted examples exhibit ambiguity at eight and twelve nodes."
+preferred-citation:
+  type: "unpublished"
+  authors:
+    - family-names: "Guimarães"
+      given-names: "Gabriel Magalhães Nunes"
+      orcid: "https://orcid.org/0000-0001-6289-2233"
+  title: "Sharp Sampling Thresholds for Ordered Differential Operators"
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  license: CC-BY-4.0
+  notes: "Mathematics preprint, version 1.0.0, 29 December 2026."
+  url: "https://github.com/gabrielguimaraessani/ordered-operators"
+references:
+  - type: "unpublished"
+    authors:
+      - family-names: "Guimarães"
+        given-names: "Gabriel Magalhães Nunes"
+        orcid: "https://orcid.org/0000-0001-6289-2233"
+    title: "One more term identifies an ordered chain of rational differences"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25688384"

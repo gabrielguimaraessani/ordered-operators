@@ -1,0 +1,293 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172F47}
+\definecolor{ocean}{HTML}{006A69}
+\definecolor{slate}{HTML}{485F75}
+\definecolor{light}{HTML}{EBF5F2}
+\hypersetup{colorlinks=true,linkcolor=ocean,citecolor=ocean,urlcolor=ocean,
+pdftitle={Sharp Sampling Thresholds for Ordered Differential Operators},
+pdfauthor={Gabriel Magalhães Nunes Guimarães},
+pdfsubject={Mathematics preprint, version 1.0.0, 29 December 2026. License: CC-BY-4.0}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Sampling ordered differential operators}
+\fancyhead[R]{\small\sffamily\color{ocean}29 December 2026}
+\fancyfoot[L]{\small\sffamily\color{slate}Preprint v1.0.0 \quad / \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[2]{\clearpage{\small\sffamily\color{ocean}\bfseries #1\par}\vspace{2pt}{\Large\sffamily\color{ink}\bfseries #2\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{ocean}#1}\par\nopagebreak}
+\newcommand{\statement}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\nm}[1]{\texttt{\small\detokenize{#1}}}
+\begin{document}
+{\small\sffamily\bfseries\color{ocean}INVERSE PROBLEMS \quad / \quad ORDINARY SCALAR MEASUREMENTS\par}
+{\fontsize{23}{26}\selectfont\sffamily\bfseries\color{ink}Sharp Sampling Thresholds for\\Ordered Differential Operators\par}
+{\large Gabriel Magalhães Nunes Guimarães\par}
+{\small\href{https://orcid.org/0000-0001-6289-2233}{ORCID 0000-0001-6289-2233} \quad / \quad Preprint v1.0.0 \quad / \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+
+\sub{Abstract}
+An ordered product of $m$ first-order operators $p_i(x)D-\lambda_i$ has $4m$ parameters when the fields $p_i$ are positive monic quadratics, the shifts are real and the initial states are unknown. For every choice of $4m$ distinct real nodes, the sample map is locally invertible almost everywhere. Yet for $m\ge2$ an open set of data admits at least $m!$ different interpolating functions, each with a unique shortest representation. One further generic observation identifies almost every target even when the first $4m$ nodes are prescribed. The proof perturbs a common response with coincident fields and proves regularity at every permutation of its shifts. Two computer-assisted examples exhibit ambiguity at eight and twelve nodes.
+
+\statement{\textbf{What the extra sample buys.} With three stages, any twelve fixed sample locations permit a region of data with at least six distinct responses. For almost every three-stage target and almost every thirteenth location, the enlarged table determines the response among chains of at most three stages.}
+
+\sub{1 \quad Why order matters}
+A single observed output can conceal the order of a cascade. At a highly symmetric parameter value, permuting commuting factors gives the very same function. A useful obstruction to prediction must survive perturbation and produce genuinely different functions agreeing on the observations. We construct such a perturbation for every prescribed design at the parameter count.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Order & Local count & Responses on an open set & Generic global count\\
+\midrule
+1 & 4 & 1 & 4\\
+2 & 8 & at least 2 & 9\\
+3 & 12 & at least 6 & 13\\
+4 & 16 & at least 24 & 17\\
+5 & 20 & at least 120 & 21\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third column refers to the local sample count. The fourth concerns almost every target. A single design separating \emph{all} targets is a different problem. The table assumes exact samples, fixed node locations chosen without looking at the data, and an order bound.
+
+{\small\color{slate}\textbf{Keywords}\quad structural identifiability, sampling, differential operators, inverse problems, validated numerics.}
+
+\heading{02 \quad / \quad MODEL}{Three meanings of identification}
+Write $D=\dd/\dd x$. For $m\ge1$ let $\Theta_m$ be the open connected subset of $\R^{4m}$ given by
+\[
+ p_i(x)=x^2+b_i x+c_i,\quad c_i>b_i^2/4,\quad
+ T_i=p_iD-\lambda_i,\quad
+ \theta=((c_i,b_i,\lambda_i)_{i=1}^m,(u_i(0))_{i=1}^m).
+\]
+The shifts and initial states are arbitrary real numbers. Coincident fields are allowed. The response and its annihilator are
+\[
+ u_0=0,\qquad p_i u_i'=\lambda_i u_i+u_{i-1},\qquad
+ y_\theta=u_m,\qquad L_\theta=T_1\cdots T_m.
+\]
+The rightmost factor acts first. In particular $L_\theta y_\theta=0$. The triangular linear system gives a globally defined, jointly real analytic response. For instance, near each parameter choose a small complex neighborhood with no zeros of the fields along the compact integration path. Successive integration for the fundamental matrix converges uniformly there by the exponential series bound.
+
+For distinct finite real nodes $X=(x_1,\ldots,x_n)$ write $E_X(\theta)=(y_\theta(x_j))_{j=1}^n$. A response is identified if every matching candidate is the same function on $\R$. Parameter identification also requires equality of all ordered coefficients and states. Almost everywhere means with respect to Lebesgue measure.
+
+\sub{Theorem 1 \quad Sampling thresholds}
+Put $r=4m$. Candidates may have any order $1\le k\le m$ unless specified otherwise.
+\begin{enumerate}
+\item For every fixed $r$-node design, $E_X$ on $\Theta_m$ has invertible derivative almost everywhere. With $n<r$ fixed distinct nodes the generic local fiber in $\Theta_m$ has dimension $r-n$.
+\item For $m\ge2$, \emph{each} $r$-node design admits a nonempty open set of tables with at least $m!$ different responses of order $m$. Their realizations can have distinct fields within each list, nonzero shifts, nonsingular sampling derivatives and unique shortest representations.
+\item Fix any first $r$ distinct nodes. For almost every $\theta\in\Theta_m$, almost every additional node identifies both the response and its ordered parameters. Alternatively, for \emph{each fixed} target response almost every design of $r+1$ nodes identifies the function.
+\item Almost every common design of $8m$ nodes separates every pair of distinct responses simultaneously. We do not assert sharpness of this uniform bound.
+\end{enumerate}
+All nodes may be drawn from any nonempty open interval. The parameter space has no scale restrictions. At $m=1$, four samples already suffice globally for a nonzero response, as shown in Section 5.
+
+\heading{03 \quad / \quad REPRESENTATIONS}{Recovering the order from a function}
+\sub{2 \quad A normalized operator and its factors}
+Expand $L=\sum_{k=0}^m A_k D^k$. The product rule gives
+\[
+ A_m=\prod_{j=1}^m p_j,\qquad
+ \frac{A_{m-1}}{A_m}=\sum_{j=1}^m\frac{(j-1)p'_j-\lambda_j}{p_j},
+ \qquad A_0=(-1)^m\prod_j\lambda_j .
+\]
+Indeed an order drop of one comes from choosing one scalar term or letting one of the $j-1$ preceding derivatives hit $p_j$. Application to the constant function one gives $A_0$. In particular $A_m$ is monic of degree $2m$.
+
+If the fields are distinct they are pairwise coprime over $\R$. Factor $A_m$ to recover the unordered fields. At the upper root $\alpha_j=-b_j/2+\ii\,s_j$, with $s_j=\sqrt{c_j-b_j^2/4}$, one has
+\[
+ \res_{x=\alpha_j}\frac{A_{m-1}}{A_m}
+ =j-1+\frac{\ii\lambda_j}{2s_j}.
+\]
+The real part recovers the position and the imaginary part recovers the shift. Once the factors are known, right application to $y$ recovers all states. A general treatment of products and indicial polynomials appears in \cite{abr}. The supplementary note \nm{INVERSION.md} describes repeated fields.
+
+\sub{3 \quad A finite rank test}
+Let $\mathcal H_m$ be the vector space of differential operators of order at most $m$ with constant coefficient of $D^0$ and coefficient degree at most $m+k$ for $D^k$, $k\ge1$. It contains the operators above, also at lower orders. For the induction, multiplying on the left by $pD-\lambda$ increases the degree of each existing coefficient by at most one and moves it up one derivative with degree increase at most two.
+
+Suppose $y$ has no nonzero rational-coefficient annihilator of smaller order and $A_0\ne0$. Then $\{B\in\mathcal H_m:B[y]=0\}$ is a line. Subtracting the appropriate rational multiple of $L$ from $B$ cancels the top derivative. The remainder vanishes by minimality, and the constant terms force the multiple to be constant. With the monic normalization only $L$ remains.
+
+Take a basis of $\mathcal H_m$ and evaluate its actions on $y$ at finitely many real points. The resulting matrix can attain rank $\dim\mathcal H_m-1$ in this situation, since the evaluation vectors span the dual of the image. A nonzero minor persists on a neighborhood and is analytic in $\theta$. Once one such response exists, the rank property holds almost everywhere on the connected domain. It excludes all shorter products and, for distinct fields, gives unique parameters. This argument uses the whole response only to prove uniqueness.
+
+\heading{04 \quad / \quad COMMON RESPONSE}{All permutations are regular}
+\sub{4 \quad A center with coincident fields}
+Set $q=1+x^2$, $H=qD$, and take distinct nonzero real $\lambda_j$. Let
+\[
+ y_*(x)=\sum_{j=1}^m \exp(\lambda_j\arctan x).
+\]
+Each summand is an eigenfunction of $H$. For every permutation of the shifts, use $p_j=q$ and obtain the initial states by right application to $y_*$. This gives $m!$ parameter vectors with the same response.
+
+The response has minimal rational order $m$. Continuation around $\ii$ adds $\pi$ to $\arctan x$ since the residue of $1/q$ is $1/(2\ii)$. Winding $k=0,\ldots,m-1$ times gives a Vandermonde matrix with distinct bases $\exp(\pi\lambda_j)$. The exponentials are independent as functions of $\arctan x$. Thus the continuations span $m$ independent germs. Any rational annihilator also annihilates all continuations along loops avoiding its finite singularities. Its local solution space at an ordinary point must have dimension at least $m$. This supplies the example needed in Section 3.
+
+\sub{The full sensitivity calculation}
+Fix any of the permutations and index its shifts in their current order. Suppose a parameter variation satisfies $\delta y=0$ as a function. Differentiating $Ly=0$ gives $(\delta L)y=0$. Section 3 implies $\delta L$ is a constant multiple of $L$. The coefficient of $x^{2m}D^m$ has zero variation by monicity, so $\delta L=0$.
+
+Put $w=(x-\ii)/(x+\ii)$. Then $Hw=2\ii w$, and
+\[
+ \delta T_j=(d_{j,0}+d_{j,+}w+d_{j,-}w^{-1})H-\delta\lambda_j.
+\]
+Indeed $w=(x-\ii)^2/q$ and $w^{-1}=(x+\ii)^2/q$, so these three terms span the quadratic numerators over $q$. The two nonconstant coefficients are conjugate. Commuting multiplication by $w$ to the left shifts $H$ by $2\ii$. Equating coefficients of $w$ in $\delta L$ gives
+\[
+ \sum_j d_{j,+}\prod_{i<j}(z+2\ii-\lambda_i)\ z
+                 \prod_{i>j}(z-\lambda_i)=0.
+\]
+This comparison is valid since the powers of $H$ are independent over left rational coefficients and $1,w,w^{-1}$ are independent over constants. Substitution of $\lambda_m,\ldots,\lambda_1$ in that order kills one remaining coefficient at each step. All multipliers are nonzero. Conjugation then gives $\delta p_j/q$ constant, hence zero by degree. Evaluating the remaining polynomial at the shifts gives $\delta\lambda_j=0$. The state variations vanish by right application. Thus the $r$ sensitivity functions are independent at every permutation.
+
+\heading{05 \quad / \quad LOWER BOUND}{Any prescribed design admits ambiguity}
+\sub{From local sensitivity to prescribed nodes}
+For each permutation write $g_1,\ldots,g_r$ for the sensitivity functions. Their Wronskian $W$ is analytic and nonzero somewhere. Indeed elementary elimination on independent analytic germs gives a basis with strictly increasing vanishing orders. The Wronskian of the leading monomials has a nonzero Vandermonde factor in those orders. Higher terms cannot change that leading coefficient.
+
+Choose a real point $\alpha$ outside the finite union of the corresponding discrete zero sets. Given arbitrary distinct nodes $t_1,\ldots,t_r$, Taylor expansion and multilinearity give
+\[
+ \det[g_k(\alpha+\varepsilon t_j)]_{j,k=1}^{r}
+ =\varepsilon^{r(r-1)/2}
+ \frac{\prod_{a<b}(t_b-t_a)W(\alpha)}{\prod_{\ell=0}^{r-1}\ell!}
+ +O\big(\varepsilon^{r(r-1)/2+1}\big).
+\]
+The first surviving determinant uses Taylor degrees $0,\ldots,r-1$, since repeated degrees give zero. Choose one small $\varepsilon>0$ making every determinant nonzero. Under $x=\alpha+\varepsilon t$ put
+\[
+ \widetilde p_i(t)=\frac{p_i(\alpha+\varepsilon t)}{\varepsilon^2},\qquad
+ \widetilde\lambda_i=\frac{\lambda_i}{\varepsilon},\qquad
+ \widetilde u_i(t)=\varepsilon^{i-m}u_i(\alpha+\varepsilon t).
+\]
+Direct differentiation gives the same chain equations. This parameter change is a diffeomorphism because the fields stay positive and monic and propagation of initial states is invertible. Rational minimal order persists by the inverse change of variable. The transformed output is $y(\alpha+\varepsilon t)$. All $m!$ parameters are now regular at the prescribed nodes, above one common table.
+
+Thus the analytic evaluation determinant is nonzero somewhere on $\Theta_m$. Its zero set has measure zero. Complete any shorter design to $r$ nodes to see that its Jacobian has full row rank almost everywhere. The submersion theorem gives the fiber dimension in part 1.
+
+\sub{Splitting the branches}
+Choose disjoint neighborhoods of those regular parameters with nonzero shifts, invertible evaluation maps and the residual rank property of Section 3. Their images contain a common open neighborhood of the table. On each inverse branch exclude data for which any two fields coincide. These exclusions are relatively closed with empty interior since each inverse is a diffeomorphism onto an open set of parameters. The complement of their finite union is open and nonempty.
+
+If two of the remaining functions were identical, the rank property would give the same normalized operator. The residues would then give the same ordered factors and the same states, contrary to disjoint neighborhoods. This proves part 2. Every branch gives an open set of ambiguous parameters.
+
+\heading{06 \quad / \quad UPPER BOUNDS}{One additional observation}
+\sub{5 \quad A prescribed prefix}
+Fix any $r$ distinct nodes and consider $E_X$ on $\Theta_m$. Sard's theorem makes its set of critical values null. The images of all lower-order parameter spaces are also null by their smaller dimensions. The inverse image of these exceptional data in the regular domain is null by a countable cover of local diffeomorphisms. The critical domain itself is null by part 1.
+
+For almost every target, then, every parameter above the initial table has order $m$ and is regular. The fiber is discrete and therefore countable. Any different analytic response can agree with the target only at isolated points. The resulting countable union of forbidden nodes is null. Every further observation outside it identifies the function. Generic uniqueness from Section 3 also identifies the ordered parameters. No enumeration of that fiber is required for this argument.
+
+\sub{A fixed target and a freely chosen design}
+The following argument specializes Sontag's fixed-target result \cite[\S6.10]{sontag}. Fix the analytic target $f$ and an alternative parameter $\eta$ of order $k\le m$ with $g(x,\eta)=y_\eta(x)-f(x)$ not identically zero. At $n$ coincidences let $a_j\ge1$ be the exact multiplicities of its zeros. For each such integer tuple the coincidence set is locally contained in the equations
+\[
+ \partial_x^{a_j-1}g(x_j,\eta)=0,\qquad j=1,\ldots,n .
+\]
+Their derivative in the nodes is diagonal and nonsingular at the point. The implicit function theorem therefore places the local stratum inside a smooth graph over candidate parameters. Second countability gives a countable cover for each tuple. Each projected image in node space is null if $n>4k$. Taking the countable union proves the other assertion in part 3.
+
+\sub{A common design for all responses}
+For two candidate orders $j,k\le m$ at least one initial coordinate must be nonzero if their functions differ. Scale all initial states of both chains jointly to make that coordinate one. Linearity preserves coincidences and distinctness. There are finitely many charts of dimension at most $4j+4k-1\le8m-1$. The same multiplicity argument with $8m$ nodes proves part 4.
+
+\sub{One stage}
+Every nonzero response has constant sign. Agreement at four points gives three zeros of the derivative of the difference of the logarithms of absolute values. This derivative is $\lambda/p-\mu/q$ with numerator degree at most two. It vanishes identically, giving equality of the functions. For nonzero shifts monicity forces equality of the fields and shifts. This completes the proof of Theorem 1. \hfill$\square$
+
+\heading{07 \quad / \quad EXACT EXAMPLES}{Two responses at eight fixed nodes}
+\sub{6 \quad A lower bound for prediction error}
+Let $X=(-7,-5,-3,-1,1,3,5,7)/7$. The accompanying rational certificate gives a parameter $A$ and a center $B$ of order two. The table shows rounded coordinates for orientation. The coordinates used in the proof are the exact fractions in \nm{supplement/results/collision.json}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& $c_1$ & $b_1$ & $\lambda_1$ & $c_2$ & $b_2$ & $\lambda_2$ & $u_1(0)$ & $y(0)$\\
+\midrule
+$A$ & .49856 & $-1.37195$ & .02152 & .14366 & $-.60127$ & .06362 & .95184 & .37082\\
+$B$ & .09089 & $-.47383$ & .12405 & .12420 & $-.50794$ & $-.10565$ & .88148 & .37031\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\statement{There is a parameter $B_*$ within $10^{-25}$ of $B$ in maximum norm with $E_X(A)=E_X(B_*)$. At the extra input $x_*=63/200$ the certified gap is
+\[
+ 0.02537028<y_{B_*}(x_*)-y_A(x_*)<0.02537029 .
+\]
+Thus a deterministic rule using only that table incurs absolute error above $0.01268514$ for at least one of the two functions at $x_*$.}
+
+\begin{center}
+\includegraphics[width=.9\linewidth]{supplement/results/ambiguity.png}
+\end{center}
+{\small\color{slate}Figure 1. Curves use the numerical centers. The interval proof establishes equality at the eight nodes for the nearby exact parameter $B_*$. Section 7 gives the verification procedure.}
+\par
+The prediction bound follows by the triangle inequality since the rule returns a common prediction for both targets. The size of the gap refers to this choice of parameters and output units.
+
+\heading{08 \quad / \quad CERTIFICATION}{How the interpolation claims are checked}
+\sub{7 \quad Enclosures and contraction}
+Use $v_n$ and $u_n$ for the Taylor coefficients of a state and its predecessor at a real step center $t$. In this subsection their subscripts denote Taylor degree. Comparing coefficients gives
+\[
+ (n+1)p(t)v_{n+1}=(\lambda-np'(t))v_n-(n-1)v_{n-1}+u_n,\qquad v_{-1}=0 .
+\]
+For the first stage set $u_n=0$. Differentiating also propagates the sample Jacobian. The extra numerator terms for variations of $(c,b,\lambda)$ of this field are $-(n+1)v_{n+1}$, $-t(n+1)v_{n+1}-nv_n$, and $v_n$, respectively. The scripts round outward to multiples of $10^{-90}$.
+
+Let $H_0$ bound all entering states and sensitivities at a step. On a complex disk of radius $R$ the augmented linear system, with sensitivities divided by $1000$, has maximum row sum bounded by $J$. Along every radius the norm grows by at most $e^{RJ}$. With $K\ge1000e^{RJ}$ and $|h|/R\le 1/d$, Cauchy's estimate bounds the component tail after degree $N$ by $K H_0 d^{-(N+1)}/(1-1/d)$. The verified bounds are as follows.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Order & $R$ & $J$ & $K$ & $|h|$ at most & $d$ & $N$ & Box radius $\rho$\\
+\midrule
+2 & .06 & 150 & $10^8$ & $1/70$ & 4 & 96 & $10^{-25}$\\
+3 & .30 & 15 & $2\cdot10^5$ & $1/22$ & 6 & 112 & $10^{-32}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance in order two the distance from each pole to the real line exceeds $.16$, so $|1/p|<100$ on the step disks. With $|\lambda|<.13$ the base row bound is 113 and the extra term from differentiating a denominator is at most $1.06\cdot1.13\cdot10^4/1000$. For order three the distance exceeds $\sqrt{.97}$ and $|1/p|<3$ with $|\lambda|<3.1$. The corresponding row bound is $3(4.1)+1.3\cdot9(4.1)/1000<15$.
+
+At a candidate center let $C$ invert the midpoint Jacobian and let $M$ bound $\norm C_\infty$ in row-sum norm. Write $e$ for the maximum row sum of entry radii, $\eta$ for the residual bound and $B_2$ for a uniform second partial derivative bound on the parameter box. For $r=4m$, the map $v\mapsto v-C(E_X(v)-\mathrm{target})$ has Lipschitz constant at most
+\[
+ M(e+r^2 B_2\rho).
+\]
+The scripts check this is below $1/2$ and $M\eta<\rho/2$. The map preserves the closed box and has a unique fixed point there, which solves the interpolation equations exactly.
+
+\sub{What the computation establishes}
+The rational inequalities are checked for each candidate independently. For the two-stage case the target comes from solving the first chain with rational parameters, so it too is enclosed by interval arithmetic. For the three-stage case all target values are rational by construction. In either case the proof uses outward rounding and uniform derivative bounds throughout the parameter box.
+
+\heading{09 \quad / \quad PROBE PLACEMENT}{Six responses at twelve fixed nodes}
+\sub{Parameter derivative bounds}
+For real $|x|\le1$, extend the parameters to a complex polydisk of radius $.001$ about each real point of the relevant box. In order two $|p|>.02$, $|\lambda|<.14$ and initial values have magnitude less than one. Variation of constants gives state bounds $e^{7|x|}$ and $(1+50|x|)e^{7|x|}$, both below $10^5$. In order three $|1/p|<1.1$, $|\lambda|<3.2$ and the initial norm is below 16. Thus the solution norm is at most $16\exp(1.1\cdot4.2)<10^4$. These field bounds follow by subtracting twice the parameter radius from the minimum real squared width.
+
+Cauchy's estimate in parameter space gives first partial bounds $B_1=10^8,10^7$ and second partial bounds $B_2=2\cdot10^{11},2\cdot10^{10}$, respectively. An output interval evaluated at the center therefore needs enlargement by at most $rB_1\rho$ on each side. For the order-two example, $M\le1838$, $\eta<3.08\cdot10^{-46}$, and the contraction bound is below $2.36\cdot10^{-9}$. A final step of $1/1400$ from $22/70$ gives the gap at $63/200$.
+
+\sub{8 \quad Choosing a thirteenth node}
+Use the nodes $k/11$ for odd integers $-11\le k\le 11$. The decimal strings of the target column in \nm{results/six_nodes.csv} are exact rationals. Six centers in \nm{results/six.csv} were found by numerical search starting from permutations of $(-2,1,3)$. In the verification, the centers are rational candidates and convergence of that search is irrelevant.
+
+For these six boxes the largest midpoint inverse bound is $3\,643\,497\,490$, each residual is below $4.06\cdot10^{-67}$ and the contraction bound is below $1.05\cdot10^{-10}$. Each contains an exact solution. Their last coordinates have disjoint intervals, proving that the responses are distinct. Put $\Delta(x)=\min_{i<j}|y_i(x)-y_j(x)|$ over the six verified responses. The intervals at zero and an extra Taylor step of $9/220$ from $20/22$ give
+\[
+ 2.126\cdot10^{-12}<\Delta(0)<2.127\cdot10^{-12},\qquad
+ 4.74\cdot10^{-11}<\Delta(.95)<4.76\cdot10^{-11}.
+\]
+
+\statement{Moving the final probe from zero to $.95$ improves the guaranteed separation among these six responses by a factor greater than 22. The absolute separation remains tiny.}
+The point $.95$ was selected after a numerical scan. Neither its optimality nor the exhaustiveness of the six candidates is assumed. With exact initial data and these candidates fixed, noise below half of $\Delta(x)$ at one further location permits nearest-value decoding among them.
+
+\sub{A limitation of the experiment}
+If all twelve entries already contain noise, entire neighborhoods of competing parameters become feasible. The interval certificates use exact initial data, and the single-probe error comparison does not bound the diameter of those enlarged neighborhoods.
+
+\heading{10 \quad / \quad INTERPRETATION}{What exact sampling leaves open}
+\sub{9 \quad Stability, computation and comparison}
+An extra observation settles a generic uniqueness question. It supplies no uniform separation and no efficient procedure for finding all compatible parameters. The use of unrestricted positive quadratics also matters. Pulling back a small interval in the proof can substantially change the field coefficients, so a prescribed compact parameter box would require another argument.
+
+The companion experiments illustrate the difference between sample uniqueness and numerical recovery. At each of three orders, twenty synthetic systems were evaluated on a 257-point grid. Channels were scaled to unit root mean square and Gaussian noise of standard deviation $10^{-5}$ added. A fit counted as successful when the estimated triplets retained their positions under minimum-cost matching and their relative Frobenius error in the fitted coordinates was below one percent. The table gives counts from the archived panels.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method and observed outputs & Order 2 & Order 3 & Order 4\\
+\midrule
+Joint fit, one channel & 19 & 3 & 0\\
+Constrained linear fit, all channels & 20 & 14 & 0\\
+Joint fit, all channels & 20 & 19 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+These optimization experiments use weak equations and known order. Their inputs and initializations differ across methods. Batenkov \cite{batenkov} treats reconstruction of polynomial differential equations from moments. Here the weak residual compares a sampled array with finite quadrature constraints. Its smallness alone gives no certificate of accurate parameters.
+
+The general fixed-target dimension argument is credited to Sontag \cite{sontag}. The model-specific steps are the sensitivity calculation at coincident fields, a common change of variable valid for any design, and perturbation to distinct interpolating functions. Independent checking of the lower bound and a full priority assessment remain open.
+
+\sub{Reproducibility}
+Run \nm{sh VERIFY.sh} from the article directory. The analytical theorem is independent of all computations. The interval proof uses \nm{collision.py} and \nm{certify_six.py} under \nm{supplement/}. The exact algebra checks and recorded noise diagnostics are documented separately. The archive includes an earlier five-page overview and technical notes. Its neural examples use a different operator class.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{sontag} E. D. Sontag. \href{https://doi.org/10.1007/s00332-002-0506-0}{For differential equations with $r$ parameters, $2r+1$ experiments are enough for identification}. \emph{Journal of Nonlinear Science} 12 (2002), 553--583. See Section 6.10.
+\bibitem{abr} S. A. Abramov and A. A. Ryabenko. \href{https://doi.org/10.1134/S0361768824700609}{Polynomial relations for bounds on the exponents in solutions to operator equations}. \emph{Programming and Computer Software} 51, no. 1 (2025), 41--47.
+\bibitem{batenkov} D. Batenkov. \href{https://doi.org/10.1088/0266-5611/25/10/105001}{Moment inversion problem for piecewise D-finite functions}. \emph{Inverse Problems} 25 (2009), 105001.
+\end{thebibliography}}
+\end{document}
